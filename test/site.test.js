@@ -71,6 +71,7 @@ describe('links', () => {
       'https://shamoilp.github.io/ksa-treaty-library/',
       'https://shamoilp.github.io/ksa-dmt-study/',
       'https://shamoilp.github.io/ksa-tax-zakat-library/',
+      'https://shamoilp.github.io/ksa-tp-library/',
       'https://github.com/shamoilp/trade-chokepoint',
       'https://github.com/shamoilp/property-game-series',
       'https://github.com/shamoilp/edge-ledger',
@@ -468,3 +469,132 @@ describe('KSA Tax & Zakat Library page', () => {
   });
 });
 
+
+describe('KSA TP Library page', () => {
+  const pageHtml = readFileSync(new URL('ksa-tp-library/index.html', root), 'utf8');
+  const page = new JSDOM(pageHtml).window.document;
+  const pageMeta = (key) => page.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.content ?? '';
+  const data = (path) => JSON.parse(readFileSync(new URL(`ksa-tp-library/data/${path}`, root), 'utf8'));
+  const idx = data('index.json');
+  const by = data('bylaws.json');
+  const cmp = data('compare.json');
+  const cases = data('cases.json');
+  const issues = data('issues.json');
+  const kit = data('kit.json');
+  const treaty = data('treaty.json');
+  const credits = data('credits.json');
+  const isArt = (n) => Boolean(by[String(n)]);
+
+  test('has a title, description, canonical address and link preview', () => {
+    assert.match(page.title, /KSA TP Library/);
+    assert.match(pageMeta('description'), /transfer pricing/i);
+    assert.equal(page.querySelector('link[rel="canonical"]')?.getAttribute('href'), 'https://shamoilp.github.io/ksa-tp-library/');
+    assert.match(pageMeta('og:image'), /^https:\/\/shamoilp\.github\.io\/ksa-tp-library\/.+\.(png|jpg)$/);
+    assert.notEqual(pageMeta('og:image:alt'), '');
+    assert.ok(existsSync(new URL(new URL(pageMeta('og:image')).pathname.slice(1), root)));
+  });
+
+  test('loads nothing from other sites and stores nothing in the browser', () => {
+    assert.equal(page.querySelectorAll('script[src]').length, 0);
+    assert.equal(page.querySelectorAll('link[rel="stylesheet"], link[rel="preconnect"]').length, 0);
+    assert.doesNotMatch(pageHtml, /XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|googleapis|gstatic/);
+    for (const call of pageHtml.match(/get\('[^']*'/g) ?? []) assert.match(call, /^get\('data\//, call);
+  });
+
+  test('has all 27 articles of the Bylaws, each with plain words, key points and a habit', () => {
+    assert.deepEqual(Object.keys(by).map(Number).sort((a, b) => a - b), Array.from({ length: 27 }, (_, i) => i + 1));
+    assert.deepEqual(idx.arts.map((a) => a[0]), Object.keys(by).sort((a, b) => a - b));
+    for (const [n, a] of Object.entries(by)) {
+      assert.ok(a.p.length > 40 && a.k.length > 0 && a.h.length > 20, `Art ${n}`);
+      assert.ok(['', 'amended', 'added'].includes(a.am), `Art ${n} status`);
+      assert.ok(idx.chapters[a.ch], `Art ${n} chapter`);
+    }
+    assert.equal(by['23'].am, 'added');
+  });
+
+  test('every comparison cell names a source, and Saudi Arabia is filled in on every topic', () => {
+    const jur = new Set(cmp.jur.map((j) => j[0]));
+    const dims = new Set(cmp.dims.map((d) => d[0]));
+    for (const j of cmp.jur) assert.ok(cmp.src[j[4]], `${j[0]} default source`);
+    for (const [j, cells] of Object.entries(cmp.cells)) {
+      assert.ok(jur.has(j), j);
+      for (const [d, [text, src]] of Object.entries(cells)) {
+        assert.ok(dims.has(d), `${j} ${d}`);
+        assert.ok(text.length > 1, `${j} ${d} text`);
+        for (const k of [].concat(src)) assert.match(cmp.src[k]?.[1] ?? '', /^https:\/\//, `${j} ${d} ${k}`);
+      }
+    }
+    for (const d of dims) {
+      assert.ok(cmp.cells.sa[d], `KSA ${d}`);
+      assert.ok(cmp.lens[d], `lens ${d}`);
+    }
+  });
+
+  test('every case has its question, holding, KSA lens and an https source, and points to real articles', () => {
+    assert.ok(cases.foreign.length >= 30);
+    for (const c of cases.foreign) {
+      assert.ok(c.name && c.cite && c.date && c.issue && c.held && c.lens, c.id);
+      assert.ok(['taxpayer', 'authority', 'split', 'remanded', 'pending'].includes(c.out), c.id);
+      assert.ok(c.src.length > 0 && c.src.every((s) => /^https:\/\//.test(s[1])), c.id);
+      assert.ok(cases.jur[c.j], c.id);
+      for (const n of c.arts) assert.ok(isArt(n), `${c.id} -> Art ${n}`);
+    }
+  });
+
+  test('every KSA committee principle comes from the Tax & Zakat Library with its GSTC source', () => {
+    const tz = new Set(JSON.parse(readFileSync(new URL('ksa-tax-zakat-library/data/cases.json', root), 'utf8')).map((c) => c.id));
+    for (const c of cases.ksa) {
+      assert.ok(tz.has(c.src), c.id);
+      assert.match(c.u, /^https:\/\/gstc\.gov\.sa\//, c.id);
+      for (const n of c.arts) assert.ok(isArt(n), `${c.id} -> Art ${n}`);
+    }
+  });
+
+  test('issue guides and interplay notes point to articles, cases and topics that exist', () => {
+    const caseIds = new Set(cases.foreign.map((c) => c.id));
+    const ksaIds = new Set(cases.ksa.map((c) => c.src));
+    const dims = new Set(cmp.dims.map((d) => d[0]));
+    for (const s of issues.issues) {
+      assert.ok(s.do.length >= 3 && s.h && s.watch, s.id);
+      for (const n of s.arts) assert.ok(isArt(n), `${s.id} -> Art ${n}`);
+      for (const c of s.cases) assert.ok(caseIds.has(c), `${s.id} -> ${c}`);
+      for (const d of s.dims) assert.ok(dims.has(d), `${s.id} -> ${d}`);
+    }
+    for (const s of issues.inter) {
+      for (const n of s.arts) assert.ok(isArt(n), `${s.id} -> Art ${n}`);
+      for (const k of s.ksa) assert.ok(ksaIds.has(k), `${s.id} -> ${k}`);
+      for (const l of s.links) assert.match(l[1], /^https:\/\//, s.id);
+    }
+    for (const a of Object.values(by)) for (const [t, id] of a.x) {
+      if (t === 'cmp') assert.ok(dims.has(id), `Art ${a.n} -> ${id}`);
+      if (t === 'issue') assert.ok(issues.issues.some((s) => s.id === id), `Art ${a.n} -> ${id}`);
+      if (t === 'inter') assert.ok(issues.inter.some((s) => s.id === id), `Art ${a.n} -> ${id}`);
+      if (t === 'case' && !id.startsWith('ksa-')) assert.ok(caseIds.has(id), `Art ${a.n} -> ${id}`);
+    }
+  });
+
+  test('the treaty layer covers every treaty in the Treaty Library', () => {
+    const tl = JSON.parse(readFileSync(new URL('ksa-treaty-library/data/index.json', root), 'utf8')).treaties.map((t) => t.iso2).sort();
+    assert.deepEqual(treaty.rows.map((r) => r.iso2).sort(), tl);
+    assert.equal(treaty.stats.total, tl.length);
+    assert.ok(treaty.stats.art9p2 <= treaty.stats.art9 && treaty.stats.art9 <= treaty.stats.texts);
+  });
+
+  test('the compliance kit is complete and dated', () => {
+    for (const [, , vals] of kit.matrix.cols) assert.equal(vals.length, kit.matrix.rows.length);
+    for (const t of kit.timeline) assert.match(t[0], /^\d{4}-\d{2}(-\d{2})?$/);
+    for (const s of idx.sources) assert.match(s.url, /^https:\/\/(www\.)?(zatca\.gov\.sa|oecd\.org)\//, s.id);
+    for (const c of credits.checks) assert.match(c[3], /^https:\/\/github\.com\//);
+  });
+
+  test('the range calculator reproduces the Saudi Guidelines example and the US rank rule', () => {
+    const grab = (name) => pageHtml.match(new RegExp(`const ${name} = [^\\n]+`))[0].replace(`const ${name} = `, '').replace(/;$/, '');
+    const qInc = new Function(`return ${grab('qInc')}`)();
+    const qRank = new Function(`return ${grab('qRank')}`)();
+    const ex = [1, 3, 5, 6, 8];
+    assert.deepEqual([qInc(ex, 0.25), qInc(ex, 0.5), qInc(ex, 0.75)], [3, 5, 6]);
+    assert.deepEqual([qRank(ex, 0.25), qRank(ex, 0.5), qRank(ex, 0.75)], [3, 5, 6]);
+    assert.equal(qRank([1, 2, 3, 4], 0.25), 1.5);
+    assert.equal(qRank([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.35), 4);
+  });
+});
