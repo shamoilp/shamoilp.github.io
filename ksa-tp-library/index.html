@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSA TP Library · Shamoil Plumber</title>
+<meta name="description" content="Saudi Arabia's transfer pricing rules in plain words: the Transfer Pricing Bylaws article by article, a compliance kit for tax and zakat payers, a comparison with 13 countries and the OECD and UN baselines, foreign case law with a KSA lens, issue guides, the treaty layer and a range calculator.">
+<meta name="theme-color" content="#00463c">
+<link rel="canonical" href="https://shamoilp.github.io/ksa-tp-library/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300463c'/%3E%3Cpath d='M12 44h40M18 44V30M28 44V22M38 44V30M48 44V18' stroke='%23e6f5c8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shamoil Plumber">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://shamoilp.github.io/ksa-tp-library/">
+<meta property="og:title" content="KSA TP Library: Saudi transfer pricing in plain words, compared">
+<meta property="og:description" content="The KSA Transfer Pricing Bylaws article by article, a compliance kit for tax and zakat payers, 13 countries compared, foreign case law with a KSA lens and a range calculator.">
+<meta property="og:image" content="https://shamoilp.github.io/ksa-tp-library/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KSA TP Library: an article of the Saudi Transfer Pricing Bylaws in plain words, with the list of articles and the library's sections.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE a practitioner's reference a non-specialist can follow
+   IDEA a loose-leaf TP service: sections, an item index, the reader with plain words, habits and sources
+   COLOUR deep green band (as the sister libraries), lime-white for "applies", coral for watch-outs and "does not apply", cream for notes
+   LAYOUT laptop: sections, items, reader; 720px: two panes; phone: one pane with a back trail */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1412);--ink:light-dark(#121816,#e8eeea);--muted:light-dark(#55615c,#9fb0a8);--line:light-dark(#dfe5e2,#26332e);--pane:light-dark(#f6f8f7,#111b18);--band:#00463c;--bandink:#ffffff;--sel:light-dark(#e6f5c8,#23402f);--selink:light-dark(#0f2a12,#e6f5c8);--accent:light-dark(#00634f,#7fd9b8);--coral:#ff8a75;--coralink:#2a0a04;--note:light-dark(#fff6e0,#2a2414);--gut:clamp(16px,3vw,40px);--mw:900px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+header{background:var(--band);color:var(--bandink);padding:14px max(16px,3vw) 12px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+header h1{font:700 clamp(22px,2.6vw,30px)/1.05 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;margin:0;letter-spacing:-.02em}
+header p{margin:0;color:#cfe6dc;font-size:14px}
+header p a{color:#fff}
+header .as{margin-inline-start:auto;font-size:13px;color:#cfe6dc;white-space:nowrap}
+.trail{display:none;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--pane);font-size:14px;flex-wrap:wrap}
+.trail button{background:none;border:0;padding:6px 4px;min-height:36px;color:var(--accent);cursor:pointer}
+main{flex:1;display:grid;grid-template-columns:260px 290px minmax(0,1fr);min-height:0}
+main.tool{grid-template-columns:260px minmax(0,1fr)}
+main.tool #arts{display:none}
+.pane{overflow-y:auto;border-inline-end:1px solid var(--line);min-height:0}
+#side,#arts{background:var(--pane)}
+.find{position:sticky;top:0;background:var(--pane);padding:12px;border-bottom:1px solid var(--line);z-index:1}
+.find input{width:100%;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.find small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.list{list-style:none;margin:0;padding:4px 0}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:start;background:none;border:0;padding:9px 14px;min-height:44px;cursor:pointer;border-inline-start:3px solid transparent}
+.list button:hover{background:color-mix(in srgb,var(--sel) 55%,transparent)}
+.list button[aria-current=true]{background:var(--sel);color:var(--selink);border-inline-start-color:var(--band)}
+.list .nm{font-weight:600;font-size:15px}
+.list .sub{grid-column:1/-1;color:var(--muted);font-size:13px}
+.list button[aria-current=true] .sub{color:inherit;opacity:.8}
+.list .grp{padding:16px 14px 4px 17px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.list .grp:first-child{padding-top:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;align-self:start;white-space:nowrap;color:var(--muted)}
+.tag.am{border-color:transparent;background:var(--note);color:var(--ink)}
+.pane h2{font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;margin:14px 14px 4px}
+.meta{margin:0 14px 10px;color:var(--muted);font-size:13px}
+#read{padding:0;background:var(--bg);border-inline-end:0}
+.rhead{padding:20px max(var(--gut),calc((100% - var(--mw))/2)) 12px;border-bottom:1px solid var(--line)}
+.rhead h2{font:700 clamp(26px,3vw,38px)/1.05 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.rhead .who{font-size:14px;color:var(--muted);margin:0 0 4px}
+.rhead .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:4px}
+.artitle{font:600 21px/1.5 "Noto Naskh Arabic","Traditional Arabic","Segoe UI","Geeza Pro",Arial,serif;margin:0 0 6px}
+.text{padding:16px max(var(--gut),calc((100% - var(--mw))/2)) 48px}
+.text p{margin:0 0 10px}
+.lead{font-size:17px;margin:0 0 14px}
+h3{font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;margin:22px 0 8px}
+.pts{padding-inline-start:20px;margin:0 0 14px}.pts li{margin:6px 0}
+.ex,.tip{border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.ex{background:var(--note)}.tip{border:1px dashed var(--coral)}
+.ex b,.tip b{display:block;margin-bottom:2px}
+.callout{background:var(--pane);border-inline-start:4px solid var(--band);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.callout b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.habit{border-inline-start:4px solid var(--coral);background:var(--pane);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 14px;font-size:15.5px}
+.habit b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.refs{font-size:14px;color:var(--muted);margin:0 0 6px}.refs b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--accent);min-height:32px}
+.chip:hover{background:var(--sel)}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-inline-end:6px;vertical-align:2px}
+.st.am{background:var(--note);color:var(--ink);border:1px solid var(--line)}.st.add{background:var(--coral);color:var(--coralink)}.st.same{background:var(--sel);color:var(--selink)}
+.oc{display:inline-block;font-weight:700;font-size:12px;padding:1px 8px;border-radius:999px;margin-inline-end:6px;vertical-align:1px;white-space:nowrap}
+.oc.taxpayer{background:var(--sel);color:var(--selink)}.oc.authority{background:var(--coral);color:var(--coralink)}.oc.split,.oc.remanded{background:var(--note);color:var(--ink);border:1px solid var(--line)}
+.case{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px;background:var(--bg)}
+.case h4{margin:0 0 4px;font:700 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.case .cm{font-size:13px;color:var(--muted);margin:0 0 8px}
+dl.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 14px;margin:0 0 12px;font-size:15.5px}
+dl.kv dt{font-weight:700;color:var(--accent);font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding-top:3px}
+dl.kv dd{margin:0}
+.tw{overflow-x:auto;margin:0 0 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:start;padding:8px 8px;border-top:1px solid var(--line);vertical-align:top}
+.tbl thead th{border-top:0;color:var(--muted);font-size:13px;position:sticky;top:0;background:var(--bg)}
+.tbl tbody th{font-weight:600;white-space:nowrap}
+.tbl td.nw{white-space:nowrap}
+.tbl .gr th{background:var(--pane);color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tbl tr.ksa td,.tbl tr.ksa th{background:color-mix(in srgb,var(--sel) 60%,transparent)}
+.tbl .src{display:block;margin-top:2px}
+.yes,.no,.opt{display:inline-block;font-weight:700;font-size:12.5px;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.yes{background:var(--sel);color:var(--selink)}.no{background:var(--coral);color:var(--coralink)}.opt{background:var(--note);color:var(--ink);border:1px solid var(--line)}
+.src{font-size:13px;color:var(--muted)}
+.src a{word-break:break-word}
+.empty{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.warn{background:var(--note);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px 16px;margin:0 0 16px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.form label.cb{flex-direction:row;align-items:center;gap:8px;font-weight:600}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:40px}
+.form textarea{min-height:110px;resize:vertical}
+.form small{font-weight:400;color:var(--muted)}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--pane);margin:0 0 14px}
+.res h4{margin:0 0 6px;font:700 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.res ul{margin:0;padding-inline-start:18px}.res li{margin:5px 0}
+.big{font:700 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.plot{width:100%;height:auto;display:block;margin:4px 0 14px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px dashed var(--line)}
+.tl .d{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;font-size:14px}
+.def{border-top:1px dashed var(--line);padding:10px 0}.def h4{margin:0 0 2px;font:700 16px/1.3 system-ui,-apple-system,sans-serif}.def .ar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;color:var(--muted);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.card b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.card button{margin-top:6px}
+.lnk{background:none;border:0;padding:4px 0;min-height:32px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-align:start}
+.about{margin:8px 12px 24px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
+.about summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
+.about p{margin:8px 0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1100px){main{grid-template-columns:250px minmax(0,1fr)}main.tool{grid-template-columns:250px minmax(0,1fr)}.trail{display:flex}}
+@media(min-width:701px) and (max-width:1100px){main.showarts #side{display:none}main.showarts #arts{display:block}main:not(.showarts) #arts{display:none}}
+@media(max-width:700px){header p{display:none}header .as{margin-inline-start:0}main,main.tool{grid-template-columns:minmax(0,1fr)}#side,#arts,#read{display:none}main.v-list #side{display:block}main.v-arts #arts{display:block}main.v-read #read{display:block}main.tool.v-read #arts{display:none}dl.kv{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:2300px){body{font-size:17px}main{grid-template-columns:280px 310px minmax(0,1fr)}main.tool{grid-template-columns:280px minmax(0,1fr)}#read{--mw:1500px}#read .text.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 40px}}
+@media print{header,.trail,#side,#arts,.chips,.form{display:none!important}main{display:block}#read{overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <h1>KSA TP Library</h1>
+  <p>Saudi transfer pricing in plain words: the Bylaws article by article, a compliance kit for tax and zakat payers, 13 countries compared, foreign case law with a KSA lens, issue guides and a range calculator. By <a href="https://shamoilp.github.io/">Shamoil Plumber</a>.</p>
+  <span class="as" id="asat">Loading…</span>
+</header>
+<nav class="trail" id="trail" aria-label="Where you are"></nav>
+<main id="main" class="v-list">
+  <section class="pane" id="side" aria-label="Sections">
+    <div class="find"><label for="q" class="sr">Search the library</label><input id="q" type="search" placeholder="Search the library" autocomplete="off"><small>Type two or more letters and press Enter</small></div>
+    <ul class="list" id="slist"></ul>
+    <details class="about"><summary>About this library</summary>
+      <p>Built by <a href="https://shamoilp.github.io/">Shamoil Plumber</a> as a ready reference for Saudi transfer pricing, written so that a non-specialist can follow it.</p>
+      <p>The binding text of the Transfer Pricing Bylaws is ZATCA's official Arabic, which prevails. The English here is a plain-words rendering made for this library, not a translation. Comparisons rely on the OECD country profiles where they exist and on named professional summaries where they do not; every item shows its source and date.</p>
+      <p>Check the official text before relying on any point. This is not legal or tax advice. No cookies or tracking on this page.</p>
+    </details>
+  </section>
+  <section class="pane" id="arts" aria-label="Items"></section>
+  <section class="pane" id="read" aria-label="Reader"></section>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const OFF = window.OFFLINE_DATA || null;
+const cache = {};
+const get = p => cache[p] || (cache[p] = OFF && OFF[p] ? Promise.resolve(OFF[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }));
+const setHash = h => { try { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); } catch (e) {} };
+const main = $('#main'), side = $('#side'), arts = $('#arts'), read = $('#read');
+const SECTIONS = [
+  ['KSA rulebook', [['start', 'Start here', 'Saudi transfer pricing on one page'], ['by', 'Transfer Pricing Bylaws', '27 articles in plain words', 1], ['defs', 'Key definitions', 'Related persons, effective control, small enterprise'], ['guide', 'Guidelines map', 'The June 2024 Arabic Guidelines, chapter by chapter']]],
+  ['Compliance kit', [['checker', 'Do the rules apply to me?', 'Answer seven questions'], ['matrix', 'Who must do what', 'Disclosure form, local file, master file, CbC'], ['calendar', 'Deadlines', 'Worked out from your year end'], ['numbers', 'Key numbers', 'Thresholds, days and tests'], ['penalties', 'Penalties', ''], ['timeline', 'Timeline', '2019 to 2027']]],
+  ['Compare', [['cmp', 'Country comparison', '13 countries, the OECD and the UN', 1], ['treaty', 'Treaty layer', 'Article 9(2) and MAP in Saudi treaties']]],
+  ['Case law', [['cases', 'Foreign cases', 'Judgments with a KSA lens', 1], ['ksa', 'KSA committee principles', 'From the published GSTC volumes']]],
+  ['Guides', [['issues', 'Issue guides', 'Recurring questions, step by step', 1], ['inter', 'Interplay', 'Withholding tax, zakat, customs, RHQ and more', 1]]],
+  ['Tools', [['range', 'Range calculator', 'KSA, US, India, Germany, OECD']]],
+  ['About', [['sources', 'Sources', 'The texts behind the library'], ['credits', 'Credits and licences', '']]],
+];
+const SEC = Object.fromEntries(SECTIONS.flatMap(g => g[1].map(s => [s[0], {id: s[0], name: s[1], sub: s[2], list: !!s[3], grp: g[0]}])));
+let IDX = null, cur = {sec: null, item: null};
+const ZOFF = 'https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Transfer%20Pricing%202019%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA.pdf';
+const fmtD = d => d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const dLabel = s => { if (!s) return ''; const p = String(s).split('-'); if (p.length === 1) return p[0]; const d = new Date(Date.UTC(+p[0], +p[1] - 1, +(p[2] || 1))); return p.length === 2 ? d.toLocaleDateString('en-GB', {month: 'short', year: 'numeric', timeZone: 'UTC'}) : fmtD(d); };
+const link = (label, url) => '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+const chip = (go, label) => '<button class="chip" data-go="' + esc(go) + '">' + esc(label) + '</button>';
+const artChip = n => chip('by/' + n, 'Art ' + n);
+const OUT = {taxpayer: 'Taxpayer won', authority: 'Tax authority won', split: 'Split result', remanded: 'Sent back', pending: 'Pending'};
+
+function view(v) { main.classList.remove('v-list', 'v-arts', 'v-read'); main.classList.add('v-' + v); main.classList.toggle('showarts', v !== 'list' && !main.classList.contains('tool')); trail(v); }
+function trail(v) {
+  const s = SEC[cur.sec]; const parts = ['<button data-v="list">Library</button>'];
+  if (s && s.list) parts.push('› <button data-v="arts">' + esc(s.name) + '</button>');
+  if (v === 'read' && s) parts.push('› <span>' + esc(s.list ? itemLabel() : s.name) + '</span>');
+  $('#trail').innerHTML = parts.join(' ');
+}
+function itemLabel() { if (cur.sec === 'by') return 'Article ' + cur.item; return cur.title || ''; }
+function renderSide() {
+  let h = '';
+  for (const [g, items] of SECTIONS) {
+    h += '<li class="grp">' + esc(g) + '</li>';
+    for (const [id, nm, sub] of items) h += '<li><button data-sec="' + id + '" aria-current="' + (cur.sec === id) + '"><span class="nm">' + esc(nm) + '</span><span class="sub">' + esc(sub) + '</span></button></li>';
+  }
+  $('#slist').innerHTML = h;
+}
+function shell(who, title, intro, body, cls) {
+  read.innerHTML = '<div class="rhead"><p class="who">' + who + '</p><h2>' + esc(title) + '</h2>' + (intro || '') + '</div><div class="text' + (cls ? ' ' + cls : '') + '">' + body + '</div>';
+  read.scrollTop = 0;
+}
+
+// ---------- middle pane lists ----------
+async function renderList(sec, filter) {
+  const f = (filter || '').toLowerCase(); let h = '', items = [];
+  if (sec === 'by') {
+    h = '<h2>Transfer Pricing Bylaws</h2><p class="meta">Board Resolution 6-1-19 (2019), amended by 8-2-23 (2023). Plain-words notes; the official Arabic prevails.</p>';
+    let ch = null;
+    for (const [n, t, c, am] of IDX.arts) {
+      if (f && !(n === f || t.toLowerCase().includes(f))) continue;
+      if (c !== ch) { items.push('<li class="grp">Chapter ' + c + ' · ' + esc(IDX.chapters[c][0]) + '</li>'); ch = c; }
+      items.push('<li><button data-go="by/' + n + '" aria-current="' + (cur.item === n) + '"><span class="nm">Article ' + n + '</span>' + (am ? '<span class="tag am">' + (am === 'added' ? 'Added 2023' : 'Amended 2023') + '</span>' : '') + '<span class="sub">' + esc(t) + '</span></button></li>');
+    }
+  } else if (sec === 'cmp') {
+    const C = await get('data/compare.json');
+    h = '<h2>Country comparison</h2><p class="meta">KSA against 13 countries and two baselines, on 16 topics. Each cell shows its source and date.</p>';
+    items.push('<li class="grp">By topic</li>');
+    for (const [id, nm, q] of C.dims) if (!f || nm.toLowerCase().includes(f)) items.push('<li><button data-go="cmp/d/' + id + '" aria-current="' + (cur.item === 'd/' + id) + '"><span class="nm">' + esc(nm) + '</span><span class="sub">' + esc(q) + '</span></button></li>');
+    items.push('<li class="grp">KSA against</li>');
+    for (const [id, nm, sh, grp] of C.jur) if (id !== 'sa' && (!f || nm.toLowerCase().includes(f))) items.push('<li><button data-go="cmp/j/' + id + '" aria-current="' + (cur.item === 'j/' + id) + '"><span class="nm">' + esc(nm) + '</span><span class="sub">' + esc(grp) + '</span></button></li>');
+  } else if (sec === 'cases') {
+    const D = await get('data/cases.json');
+    h = '<h2>Foreign cases</h2><p class="meta">' + D.foreign.length + ' judgments. Holdings are our summaries; follow the links for the texts.</p>';
+    let j = null;
+    const list = D.foreign.filter(c => !f || (c.name + ' ' + c.topics.join(' ') + ' ' + c.court).toLowerCase().includes(f));
+    for (const c of list) {
+      if (c.j !== j) { items.push('<li class="grp">' + esc(D.jur[c.j]) + '</li>'); j = c.j; }
+      items.push('<li><button data-go="cases/' + c.id + '" aria-current="' + (cur.item === c.id) + '"><span class="nm">' + esc(c.name) + '</span><span class="tag">' + esc(String(c.date).slice(0, 4)) + '</span><span class="sub">' + esc(c.topics.join(', ')) + '</span></button></li>');
+    }
+  } else if (sec === 'issues' || sec === 'inter') {
+    const D = await get('data/issues.json');
+    const L = sec === 'issues' ? D.issues : D.inter;
+    h = '<h2>' + (sec === 'issues' ? 'Issue guides' : 'Interplay') + '</h2><p class="meta">' + (sec === 'issues' ? 'KSA first, then how others handle it, then what to do.' : 'Where transfer pricing meets other Saudi taxes and rules.') + '</p>';
+    for (const x of L) if (!f || x.t.toLowerCase().includes(f)) items.push('<li><button data-go="' + sec + '/' + x.id + '" aria-current="' + (cur.item === x.id) + '"><span class="nm">' + esc(x.t) + '</span>' + (x.q ? '<span class="sub">' + esc(x.q) + '</span>' : '') + '</button></li>');
+  }
+  arts.innerHTML = h + '<div class="find"><label for="af" class="sr">Filter</label><input id="af" type="search" placeholder="Filter" value="' + esc(filter || '') + '" autocomplete="off"></div><ul class="list">' + items.join('') + '</ul>';
+  const af = $('#af'); af.addEventListener('input', () => { renderList(sec, af.value).then(() => { const x = $('#af'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); }); });
+}
+
+// ---------- readers ----------
+async function openBy(n) {
+  const B = await get('data/bylaws.json'); const a = B[n];
+  if (!a) { shell('Transfer Pricing Bylaws', 'Not found', '', '<p class="empty">No such article.</p>'); return; }
+  cur.title = 'Article ' + n;
+  const ch = IDX.chapters[a.ch];
+  const st = a.am === 'added' ? '<span class="st add">Added in 2023</span>' : a.am === 'amended' ? '<span class="st am">Amended in 2023</span>' : '<span class="st same">Unchanged since 2019</span>';
+  const intro = '<p class="artitle" lang="ar" dir="rtl">' + esc(a.ta) + '</p><p class="who">' + st + 'Chapter ' + a.ch + ' · ' + esc(ch[0]) + '</p><div class="links">' + link('Official Arabic text (ZATCA)', ZOFF) + link('Guidelines (Arabic, June 2024)', IDX.sources.find(s => s.id === 'g24').url) + '</div>';
+  let b = '<p class="lead">' + esc(a.p) + '</p>';
+  if (a.k && a.k.length) b += '<h3>Key points</h3><ul class="pts">' + a.k.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  if (n === '1') b += '<h3>The definitions that matter most</h3>' + IDX.defs.map(d => '<div class="def"><h4>' + esc(d[0]) + ' <span class="src">Art ' + esc(d[2]) + '</span></h4><div class="ar" lang="ar" dir="rtl">' + esc(d[1]) + '</div><p>' + esc(d[3]) + '</p></div>').join('');
+  if (a.ex) b += '<div class="ex"><b>Example</b>' + esc(a.ex) + '</div>';
+  if (a.w) b += '<div class="tip"><b>Watch out</b>' + esc(a.w) + '</div>';
+  b += '<div class="habit"><b>Habit</b>' + esc(a.h) + '</div>';
+  if (a.vs) b += '<div class="callout"><b>KSA against the OECD</b>' + esc(a.vs) + '</div>';
+  if (a.g) b += '<p class="refs"><b>Guidelines:</b> ' + esc(a.g) + '</p>';
+  if (a.o) b += '<p class="refs"><b>OECD:</b> ' + esc(a.o) + '</p>';
+  const rel = [];
+  const C = await get('data/compare.json'), D = await get('data/cases.json'), I = await get('data/issues.json');
+  for (const [t, id] of a.x) {
+    if (t === 'cmp') { const d = C.dims.find(x => x[0] === id); if (d) rel.push(chip('cmp/d/' + id, 'Compare: ' + d[1])); }
+    else if (t === 'issue') { const s = I.issues.find(x => x.id === id); if (s) rel.push(chip('issues/' + id, 'Guide: ' + s.t)); }
+    else if (t === 'inter') { const s = I.inter.find(x => x.id === id); if (s) rel.push(chip('inter/' + id, 'Interplay: ' + s.t)); }
+    else if (t === 'case') { const c = D.foreign.find(x => x.id === id); if (c) rel.push(chip('cases/' + id, 'Case: ' + c.name)); else if (id.startsWith('ksa-')) rel.push(chip('ksa', 'KSA committee principle')); }
+    else if (t === 'tool') rel.push(chip(id, id === 'range' ? 'Range calculator' : 'Do the rules apply to me?'));
+    else if (t === 'kit') rel.push(chip(id, SEC[id] ? SEC[id].name : id));
+    else if (t === 'treaty') rel.push(chip('treaty', 'Treaty layer'));
+  }
+  const cs = D.foreign.filter(c => c.arts.includes(+n)).map(c => chip('cases/' + c.id, c.name));
+  if (rel.length || cs.length) b += '<h3>Related</h3><div class="chips">' + rel.join('') + cs.join('') + '</div>';
+  const i = IDX.arts.findIndex(x => x[0] === n);
+  b += '<p>' + (i > 0 ? '<button class="lnk" data-go="by/' + IDX.arts[i - 1][0] + '">‹ Article ' + IDX.arts[i - 1][0] + '</button> ' : '') + (i < IDX.arts.length - 1 ? ' <button class="lnk" data-go="by/' + IDX.arts[i + 1][0] + '">Article ' + IDX.arts[i + 1][0] + ' ›</button>' : '') + '</p>';
+  shell('Transfer Pricing Bylaws', 'Article ' + n + ' · ' + a.t, intro, b);
+}
+
+async function openStart() {
+  const K = await get('data/kit.json');
+  const b = '<p class="lead">Saudi transfer pricing rules sit in Transfer Pricing Bylaws made under the Income Tax Law (Art 63(c)). Since 2024 they also apply to zakat payers. The official text is Arabic; the current Guidelines are the Arabic third edition of June 2024.</p>' +
+    '<div class="cards">' +
+    '<div class="card"><b>Who is in scope</b>Income-tax payers, zakat payers and mixed payers with transactions with related persons, including inside Saudi Arabia. Control can come from ownership (50%) or effective control (lending, guarantees, dependence).<br><button class="lnk" data-go="defs">Definitions</button></div>' +
+    '<div class="card"><b>Every year</b>A Controlled Transactions Disclosure Form and a licensed auditor\'s certificate with the return, within 120 days after the year end.<br><button class="lnk" data-go="by/14">Article 14</button></div>' +
+    '<div class="card"><b>Documentation</b>Master file and local file kept and given within at least 30 days of a request: above SAR 6m for income-tax and mixed payers; SAR 100m, then above SAR 48m, for zakat payers.<br><button class="lnk" data-go="matrix">Who must do what</button></div>' +
+    '<div class="card"><b>Large groups</b>CbC report for groups above SAR 3.2bn, within 12 months; every Saudi member notifies ZATCA within 120 days.<br><button class="lnk" data-go="by/18">Article 18</button></div>' +
+    '<div class="card"><b>Benchmarks</b>Interquartile range, policy at the median; results below the lower quartile are expected to move to the median. No secret comparables either way.<br><button class="lnk" data-go="range">Range calculator</button></div>' +
+    '<div class="card"><b>Certainty</b>Unilateral APAs for transactions of SAR 100m or more, three years, no rollback. Corresponding adjustments only where a treaty applies.<br><button class="lnk" data-go="by/23">Article 23</button></div>' +
+    '</div>' +
+    '<div class="callout"><b>What changes next</b>For most zakat payers, financial years starting from 1 January 2027 end the first phase: a master file and local file become mandatory above SAR 48m of controlled transactions.</div>' +
+    '<div class="habit"><b>Habit</b>Each quarter: list related parties, total the controlled transactions, compare margins with the range, and fix prices before the books close.</div>' +
+    '<h3>How KSA compares in three lines</h3><ul class="pts"><li>Closer to the OECD than most of the Gulf: full Bylaws, Guidelines and APAs, where Oman has no detailed rules and Kuwait and Bahrain reached arm\'s length through their minimum taxes.</li><li>Wider net than most: effective control without shares, domestic transactions, and zakat.</li><li>Less certainty than large economies: unilateral APAs only, no rollback, no safe harbours.</li></ul>' +
+    '<p><button class="chip" data-go="checker">Do the rules apply to me?</button> <button class="chip" data-go="cmp/d/doc">Compare documentation rules</button> <button class="chip" data-go="cases">Foreign cases</button> <button class="chip" data-go="issues/financing">Intercompany loans</button></p>' +
+    '<h3>Recent dates</h3><ul class="tl">' + K.timeline.slice(-4).map(t => '<li><span class="d">' + esc(dLabel(t[0])) + '</span><span>' + esc(t[1]) + '</span></li>').join('') + '</ul>';
+  shell('KSA rulebook', 'Saudi transfer pricing on one page', '<p class="who">As at ' + esc(fmtD(new Date(IDX.asOf + 'T00:00:00Z'))) + '. Built from the official Arabic Bylaws, the June 2024 Arabic Guidelines and the February 2025 APA Guidelines.</p>', b);
+}
+function openDefs() {
+  const b = '<p class="hint">Plain-words summaries of Article 1 of the Bylaws. The Arabic term is the one used in the official text.</p>' + IDX.defs.map(d => '<div class="def"><h4>' + esc(d[0]) + ' <span class="src">Art ' + esc(d[2]) + '</span></h4><div class="ar" lang="ar" dir="rtl">' + esc(d[1]) + '</div><p>' + esc(d[3]) + '</p></div>').join('') + '<p><button class="chip" data-go="by/1">Article 1 in full</button> <button class="chip" data-go="issues/related">Is this counterparty related?</button></p>';
+  shell('KSA rulebook', 'Key definitions', '', b);
+}
+function openGuide() {
+  const g24 = IDX.sources.find(s => s.id === 'g24'), g21 = IDX.sources.find(s => s.id === 'g21');
+  const b = '<p class="lead">ZATCA\'s current Guidelines are the Arabic third edition of June 2024 (161 pages). The English text on ZATCA\'s site is dated November 2021 and predates the zakat-payer coverage and the APA chapter; where they differ, the Arabic prevails.</p><div class="tw"><table class="tbl"><thead><tr><th>Chapter (2024)</th><th>What it covers</th><th>English 2021 chapter</th></tr></thead><tbody>' +
+    IDX.guideMap.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('') + '</tbody></table></div><p class="src">' + link(g24.name, g24.url) + ' · ' + link(g21.name, g21.url) + '</p>';
+  shell('KSA rulebook', 'Guidelines map', '', b);
+}
+
+// ---------- compliance kit ----------
+async function openMatrix() {
+  const K = await get('data/kit.json'); const M = K.matrix;
+  const sym = v => v === 'yes' ? '<span class="yes">Required</span>' : v === 'no' ? '<span class="no">Not required</span>' : '<span class="opt">Optional, then required</span>';
+  let b = '<p class="lead">Who prepares what, from the table in Appendix 7 of the Arabic Guidelines (June 2024) and Articles 18 and 19 of the Bylaws.</p><div class="tw"><table class="tbl"><thead><tr><th>Who</th>' + M.rows.map(r => '<th>' + esc(r) + '</th>').join('') + '</tr></thead><tbody>';
+  for (const [nm, sub, vals] of M.cols) b += '<tr><th>' + esc(nm) + '<span class="src">' + esc(sub) + '</span></th>' + vals.map(v => '<td>' + sym(v) + '</td>').join('') + '</tr>';
+  b += '</tbody></table></div><p class="hint">' + esc(M.note) + '</p><p class="src">Source: ' + esc(M.src) + '</p><p><button class="chip" data-go="checker">Check your own position</button></p>';
+  shell('Compliance kit', 'Who must do what', '', b);
+}
+async function openNumbers() {
+  const K = await get('data/kit.json');
+  const b = '<div class="tw"><table class="tbl"><thead><tr><th>Item</th><th>Threshold or test</th><th>Rule</th><th>Source</th></tr></thead><tbody>' + K.numbers.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="src">' + esc(r[3]) + '</td></tr>').join('') + '</tbody></table></div>';
+  shell('Compliance kit', 'Key numbers', '', b);
+}
+async function openPenalties() {
+  const K = await get('data/kit.json');
+  const b = K.penalties.map(p => '<div class="def"><h4>' + esc(p[0]) + '</h4><p>' + esc(p[1]) + '</p></div>').join('') + '<p class="hint">Zakat payers are subject to the penalty rules of the Zakat Regulations. Check the current text before relying on a figure.</p><p><button class="chip" data-go="cmp/d/pen">How other countries penalise</button></p>';
+  shell('Compliance kit', 'Penalties', '', b);
+}
+async function openTimeline() {
+  const K = await get('data/kit.json');
+  const b = '<ul class="tl">' + K.timeline.map(t => '<li><span class="d">' + esc(dLabel(t[0])) + '</span><span>' + esc(t[1]) + ' <span class="src">(' + esc(t[2]) + ')</span></span></li>').join('') + '</ul>';
+  shell('Compliance kit', 'Timeline', '', b);
+}
+const addDays = (d, n) => { const x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; };
+const addMonths = (d, m) => { const y = d.getUTCFullYear(), mo = d.getUTCMonth() + m, day = d.getUTCDate(); const last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, mo, Math.min(day, last))); };
+const parseD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
+function openCalendar() {
+  const body = '<div class="form"><label>Last day of the financial year<input type="date" id="ce" value="2025-12-31"></label><label>Group\'s year end (for the CbC report)<input type="date" id="cg" value="2025-12-31"><small>Usually the same date</small></label></div><div id="cout"></div><p class="hint">Dates assume no extension or holiday shift. ZATCA\'s systems show the filing date that actually applies.</p>';
+  shell('Compliance kit', 'Deadlines', '<p class="who">Enter a year end to see the transfer pricing dates that follow from it.</p>', body);
+  const run = () => {
+    const e = parseD($('#ce').value), g = parseD($('#cg').value) || e; if (!e) { $('#cout').innerHTML = '<p class="empty">Enter a valid date.</p>'; return; }
+    const ret = addDays(e, 120), next = addDays(e, 1), apaYear = addMonths(next, 12);
+    const rows = [
+      ['Tax or zakat return, Controlled Transactions Disclosure Form and auditor\'s certificate', fmtD(ret), 'Bylaws Art 14(b): within 120 days after the year end'],
+      ['CbC notification (groups above SAR 3.2bn)', fmtD(ret), 'Bylaws Art 18(f)'],
+      ['CbC report (Saudi parent, or local filing)', fmtD(addMonths(g, 12)), 'Bylaws Art 18(d): 12 months after the group\'s year end'],
+      ['Master file, local file, other documents', 'At least 30 days after a written request', 'Bylaws Arts 15(d), 16(b), 17(b)'],
+      ['ZATCA can assess or amend this year until', fmtD(addMonths(ret, 60)) + ' (ten years from the return deadline if no return or with intent to evade)', 'Income Tax Law Art 65(a)-(b)'],
+      ['Refund request, for example after a corresponding adjustment, until', fmtD(addMonths(e, 60)), 'Income Tax Law Art 65(c): five years from the end of the year'],
+      ['APA to cover the year starting ' + fmtD(apaYear) + ': start the process by', fmtD(next), 'Bylaws Art 23(a)(2): at least 12 months before the first covered year'],
+    ];
+    let h = '<div class="tw"><table class="tbl"><thead><tr><th>What</th><th>Date</th><th>Rule</th></tr></thead><tbody>' + rows.map(r => '<tr><th>' + esc(r[0]) + '</th><td><b>' + esc(r[1]) + '</b></td><td class="src">' + esc(r[2]) + '</td></tr>').join('') + '</tbody></table></div>';
+    const start = addMonths(next, -12);
+    if (start >= new Date(Date.UTC(2027, 0, 1))) h += '<div class="callout"><b>Zakat payers</b>For a year starting on or after 1 January 2027, a master file and local file are required above SAR 48m of controlled transactions (Guidelines, Appendix 7).</div>';
+    $('#cout').innerHTML = h;
+  };
+  $('#ce').addEventListener('input', run); $('#cg').addEventListener('input', run); run();
+}
+function openChecker() {
+  const body = '<div class="form">' +
+    '<label>Who is the Saudi party?<select id="kw"><option value="tax">Income-tax payer (foreign-owned)</option><option value="mixed">Mixed: income tax and zakat</option><option value="zakat">Zakat payer (Saudi or GCC-owned)</option><option value="fund">Investment fund</option><option value="state">Wholly State-owned company exempt from zakat</option><option value="ind">Individual not trading through an establishment</option></select></label>' +
+    '<label>Controlled transactions in the 12 months (SAR)<input type="number" id="kv" min="0" step="1000000" value="25000000"><small>Total at arm\'s length value</small></label>' +
+    '<label>First day of the financial year<input type="date" id="ky" value="2026-01-01"></label>' +
+    '<label class="cb"><input type="checkbox" id="kc"> Files one consolidated zakat return with group companies</label>' +
+    '<label>Group<select id="kg"><option value="none">Not part of a multinational group</option><option value="sa">Multinational group with a Saudi parent</option><option value="for">Multinational group with a foreign parent</option></select></label>' +
+    '<label>Group revenue in the preceding year (SAR)<input type="number" id="kr" min="0" step="100000000" value="0"></label>' +
+    '<label>Largest single controlled transaction a year (SAR)<input type="number" id="ka" min="0" step="1000000" value="0"><small>For APA eligibility</small></label>' +
+    '</div><div id="kout"></div><p class="hint">A guide to the rules, not a ruling. ZATCA may still ask anyone for documentation in the cases in Article 19(b).</p>';
+  shell('Compliance kit', 'Do the rules apply to me?', '<p class="who">Answer the questions; the result updates as you go.</p>', body);
+  const M = n => 'SAR ' + (n / 1e6).toLocaleString('en-GB', {maximumFractionDigits: 1}) + 'm';
+  const run = () => {
+    const w = $('#kw').value, v = +$('#kv').value || 0, y = parseD($('#ky').value), cons = $('#kc').checked, g = $('#kg').value, rev = +$('#kr').value || 0, big = +$('#ka').value || 0;
+    const out = [], notes = [];
+    if (w === 'ind') { out.push(['no', 'The Bylaws\' filing and documentation duties do not apply to individuals who do not trade through an establishment (Guidelines, Appendix 7).']); }
+    else {
+      out.push(['yes', 'The Bylaws apply: price controlled transactions at arm\'s length (Arts 2-4).']);
+      out.push(['yes', 'File the Controlled Transactions Disclosure Form and your licensed auditor\'s certificate with the return, within 120 days after the year end (Art 14).']);
+      let doc;
+      if (w === 'fund' || w === 'state') doc = ['no', 'No master file or local file required: ' + (w === 'fund' ? 'investment funds' : 'wholly State-owned companies exempt from zakat') + ' are exempt (Art 19(a)).'];
+      else if (w === 'tax' || w === 'mixed') doc = v > 6e6 ? ['yes', 'Keep a master file and local file and give them to ZATCA within at least 30 days of a request: your controlled transactions (' + M(v) + ') exceed SAR 6m (Arts 16, 17, 19).'] : ['no', 'No master file or local file required: you are a small enterprise (up to SAR 6m) (Arts 1(29), 19).'];
+      else {
+        const phase2 = y && y >= new Date(Date.UTC(2027, 0, 1));
+        if (v <= 48e6) doc = ['no', 'No master file or local file required: zakat payers with controlled transactions up to SAR 48m are small enterprises (Arts 1(29), 19).'];
+        else if (v >= 100e6) doc = ['yes', 'Keep a master file and local file (controlled transactions of SAR 100m or more) and give them within at least 30 days of a request.'];
+        else doc = phase2 ? ['yes', 'Keep a master file and local file: for years starting from 2027 the zakat-payer threshold is above SAR 48m (Guidelines, Appendix 7).'] : ['opt', 'Master file and local file are optional for this year (above SAR 48m, below SAR 100m) and become mandatory for years starting from 2027 (Guidelines, Appendix 7).'];
+        if (cons) notes.push('Consolidated zakat return: no transfer pricing among the companies in the consolidation, but disclose transactions with companies owned below 100%; ZATCA can ask for documentation within at least 30 days (Art 19(c)).');
+      }
+      out.push(doc);
+      if (g !== 'none') {
+        if (rev > 3.2e9) {
+          out.push(['yes', 'Notify ZATCA within 120 days after the year end which group entity files the CbC report and where (Art 18(f)).']);
+          out.push(g === 'sa' ? ['yes', 'The Saudi parent (or surrogate) files the CbC report within 12 months after the group\'s year end (Art 18(a), (d)).'] : ['opt', 'A Saudi entity files the CbC report locally only if the foreign parent need not file at home, there is no exchange agreement in effect with KSA, or exchange has failed or been suspended (Art 18(b)).']);
+        } else out.push(['no', 'No CbC report or notification: group revenue did not exceed SAR 3.2bn in the preceding year (Art 18(g)).']);
+      }
+      if (big >= 100e6) out.push(['yes', 'An APA is available for this transaction (SAR 100m or more a year). Start at least 12 months before the first year it should cover; unilateral only (Art 23; APA Guidelines).']);
+    }
+    const lab = {yes: 'Applies', no: 'Does not apply', opt: 'Depends'};
+    $('#kout').innerHTML = '<div class="res"><h4>Your position</h4><ul>' + out.map(o => '<li><span class="' + o[0] + '">' + lab[o[0]] + '</span> ' + esc(o[1]) + '</li>').join('') + '</ul></div>' + notes.map(n => '<div class="callout"><b>Note</b>' + esc(n) + '</div>').join('');
+  };
+  ['#kw', '#kv', '#ky', '#kc', '#kg', '#kr', '#ka'].forEach(s => $(s).addEventListener('input', run)); run();
+}
+
+// ---------- comparison ----------
+const srcOf = (C, k) => (Array.isArray(k) ? k : [k]).map(x => C.src[x] ? link(C.src[x][0], C.src[x][1]) : '').join('; ');
+async function openCmp(item) {
+  const C = await get('data/compare.json');
+  if (!item) item = 'd/range';
+  const [kind, id] = item.split('/');
+  if (kind === 'd') {
+    const d = C.dims.find(x => x[0] === id); if (!d) return openCmp('d/range');
+    cur.title = d[1];
+    let b = '<div class="callout"><b>KSA lens</b>' + esc(C.lens[id] || '') + '</div><div class="tw"><table class="tbl"><thead><tr><th>Jurisdiction</th><th>Position</th></tr></thead><tbody>';
+    let g = null;
+    for (const [j, nm, sh, grp] of C.jur) {
+      if (grp !== g) { b += '<tr class="gr"><th colspan="2">' + esc(grp) + '</th></tr>'; g = grp; }
+      const c = (C.cells[j] || {})[id];
+      b += '<tr class="' + (j === 'sa' ? 'ksa' : '') + '"><th>' + (j === 'sa' ? esc(nm) : '<button class="lnk" data-go="cmp/j/' + j + '">' + esc(nm) + '</button>') + '</th><td>' + (c ? esc(c[0]) + '<span class="src">' + srcOf(C, c[1]) + '</span>' : '<span class="empty">Not covered by our sources</span>') + '</td></tr>';
+    }
+    b += '</tbody></table></div>';
+    shell('Country comparison', d[1], '<p class="who">' + esc(d[2]) + '</p>', b);
+  } else {
+    const J = C.jur.find(x => x[0] === id); if (!J) return openCmp('d/range');
+    cur.title = 'KSA against ' + J[2];
+    let b = '<p class="hint">Source for ' + esc(J[1]) + ': ' + srcOf(C, J[4]) + ' unless a cell says otherwise.</p><div class="tw"><table class="tbl"><thead><tr><th>Topic</th><th>Saudi Arabia</th><th>' + esc(J[1]) + '</th></tr></thead><tbody>';
+    for (const [d, nm] of C.dims) {
+      const a = (C.cells.sa || {})[d], c = (C.cells[id] || {})[d];
+      b += '<tr><th><button class="lnk" data-go="cmp/d/' + d + '">' + esc(nm) + '</button></th><td>' + (a ? esc(a[0]) + '<span class="src">' + srcOf(C, a[1]) + '</span>' : '') + '</td><td>' + (c ? esc(c[0]) + '<span class="src">' + srcOf(C, c[1]) + '</span>' : '<span class="empty">Not covered by our sources</span>') + '</td></tr>';
+    }
+    b += '</tbody></table></div>';
+    shell('Country comparison', 'KSA against ' + J[1], '<p class="who">' + esc(J[3]) + '</p>', b);
+  }
+}
+async function openTreaty() {
+  const T = await get('data/treaty.json'); const s = T.stats;
+  const TL = 'https://shamoilp.github.io/ksa-treaty-library/#';
+  let b = '<p class="lead">How Saudi treaties handle transfer pricing adjustments, read from the treaty texts held in the KSA Treaty Library. ' + esc(T.asAt) + '.</p><div class="cards">' +
+    '<div class="card"><b>Article 9(2)</b><span class="big">' + s.art9p2 + ' of ' + s.art9 + '</span><br>treaties with an associated-enterprises article include the corresponding-adjustment paragraph.</div>' +
+    '<div class="card"><b>MAP time limit</b><span class="big">' + s.map3 + ' + ' + s.map2 + '</span><br>three years in ' + s.map3 + ' texts, two years in ' + s.map2 + '.</div>' +
+    '<div class="card"><b>Time limits overridden</b><span class="big">' + s.nw + ' of ' + s.texts + '</span><br>texts let a MAP agreement be implemented despite domestic time limits.</div>' +
+    '<div class="card"><b>MLI</b><span class="big">' + s.mliChanged + '</span><br>treaties modified by the MLI for KSA.</div></div>' +
+    '<div class="callout"><b>Why it matters</b>Bylaws Arts 20-22 give a corresponding adjustment only through a treaty. Two Saudi treaties add limits: Egypt (no adjustment of profits after five years from the end of the year, and no corresponding relief in cases of tax evasion) and Gabon (no corresponding adjustment after domestic time limits expire or for wilful fraud), in the spirit of Article 9(3) of the UN Model.</div>' +
+    '<div class="tw"><table class="tbl"><thead><tr><th>Treaty partner</th><th>In force</th><th>Art 9(2)</th><th>MAP time limit</th><th>Despite time limits</th><th>MLI</th><th>Note</th></tr></thead><tbody>';
+  const yn = v => v === true ? '<span class="yes">Yes</span>' : v === false ? '<span class="no">No</span>' : '';
+  const mli = {changed: 'Modified', not: 'Not covered', pending: 'Pending'};
+  for (const r of T.rows) {
+    const iso = r.iso2.toLowerCase();
+    b += '<tr><th>' + link(r.country, TL + iso + (r.art9n ? '-' + r.art9n : '')) + '</th><td class="nw">' + esc(r.inForce || '') + '</td><td>' + (r.lang ? (r.art9 ? yn(r.art9p2) : '<span class="opt">No Art 9</span>') : '') + '</td><td class="nw">' + (r.mapYears ? esc(r.mapYears + ' years') : '') + (r.mapn ? ' <span class="src">(' + link('Art ' + r.mapn, TL + iso + '-' + r.mapn) + ')</span>' : '') + '</td><td>' + (r.lang ? yn(r.mapNotwithstanding) : '') + '</td><td>' + esc(mli[r.mli] || '') + '</td><td class="src">' + esc(r.note) + '</td></tr>';
+  }
+  b += '</tbody></table></div><p class="hint">Computed by reading Article 9 and the MAP article of each text; open a treaty in the Treaty Library to read the wording.</p>';
+  shell('Compare', 'Treaty layer', '', b);
+}
+
+// ---------- cases ----------
+async function openCase(id) {
+  const D = await get('data/cases.json');
+  if (!id) { return openCaseIndex(D); }
+  const c = D.foreign.find(x => x.id === id); if (!c) return openCaseIndex(D);
+  cur.title = c.name;
+  const b = '<dl class="kv"><dt>Question</dt><dd>' + esc(c.issue) + '</dd><dt>Held</dt><dd>' + esc(c.held) + '</dd><dt>KSA lens</dt><dd>' + esc(c.lens) + '</dd>' + (c.st ? '<dt>Status</dt><dd>' + esc(c.st) + '</dd>' : '') + '</dl>' +
+    '<div class="chips">' + c.arts.map(artChip).join('') + '</div>' +
+    '<p class="src">Sources: ' + c.src.map(s => link(s[0], s[1])).join(' · ') + '</p>';
+  shell(esc(D.jur[c.j]) + ' · ' + esc(c.court), c.name, '<p class="who"><span class="oc ' + c.out + '">' + esc(OUT[c.out] || c.out) + '</span>' + esc(c.cite) + ' · ' + esc(dLabel(c.date)) + '</p><p class="who">' + esc(c.topics.join(', ')) + '</p>', b);
+}
+function openCaseIndex(D) {
+  const by = {}; for (const c of D.foreign) (by[c.j] = by[c.j] || []).push(c);
+  let b = '<p class="lead">' + D.foreign.length + ' judgments chosen for what they teach a Saudi practitioner. Each has the question, the holding in our words, a KSA lens and links to the judgment or a named summary.</p>';
+  for (const [j, list] of Object.entries(by)) b += '<h3>' + esc(D.jur[j]) + '</h3><ul class="pts">' + list.map(c => '<li><button class="lnk" data-go="cases/' + c.id + '">' + esc(c.name) + '</button> <span class="src">' + esc(c.cite) + '</span> <span class="oc ' + c.out + '">' + esc(OUT[c.out]) + '</span></li>').join('') + '</ul>';
+  shell('Case law', 'Foreign cases', '', b);
+}
+async function openKsa() {
+  const D = await get('data/cases.json');
+  const b = '<p class="lead">Principles of the Saudi tax committees (GSTC) that touch transfer pricing and related-party dealings, taken from the KSA Tax &amp; Zakat Library\'s data. Only the first is a transfer pricing principle in the strict sense; the rest govern related-party items in zakat and withholding tax.</p>' +
+    D.ksa.map(c => '<div class="case"><h4>' + esc(c.p) + '</h4><p class="cm">' + esc([c.dec, c.dy, c.topic].filter(Boolean).join(' · ')) + (c.yrs && c.yrs.length ? ' · Years: ' + esc(c.yrs.join(', ')) : '') + '</p><p><b>Why it matters:</b> ' + esc(c.lens) + '</p><div class="chips">' + c.arts.map(artChip).join('') + '</div><p class="src">' + link(c.vol, c.u) + '</p></div>').join('');
+  shell('Case law', 'KSA committee principles', '', b);
+}
+
+// ---------- issues and interplay ----------
+async function openIssue(id) {
+  const D = await get('data/issues.json'), C = await get('data/compare.json'), K = await get('data/cases.json');
+  const s = D.issues.find(x => x.id === id) || D.issues[0]; cur.item = s.id; cur.title = s.t;
+  const b = '<p class="lead">' + esc(s.q) + '</p><dl class="kv"><dt>In KSA</dt><dd>' + esc(s.ksa) + '</dd><dt>Elsewhere</dt><dd>' + esc(s.else) + '</dd></dl><h3>What to do</h3><ol class="pts">' + s.do.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol><div class="tip"><b>Watch out</b>' + esc(s.watch) + '</div><div class="habit"><b>Habit</b>' + esc(s.h) + '</div><h3>Related</h3><div class="chips">' + s.arts.map(artChip).join('') + s.cases.map(cid => { const c = K.foreign.find(x => x.id === cid); return c ? chip('cases/' + cid, c.name) : ''; }).join('') + s.dims.map(d => { const x = C.dims.find(y => y[0] === d); return x ? chip('cmp/d/' + d, 'Compare: ' + x[1]) : ''; }).join('') + '</div>';
+  shell('Issue guides', s.t, '', b);
+}
+async function openInter(id) {
+  const D = await get('data/issues.json'), K = await get('data/cases.json');
+  const s = D.inter.find(x => x.id === id) || D.inter[0]; cur.item = s.id; cur.title = s.t;
+  const ps = s.ksa.map(k => K.ksa.find(c => c.src === k)).filter(Boolean);
+  const b = '<p class="lead">' + esc(s.p) + '</p>' + (ps.length ? '<h3>Committee principles</h3>' + ps.map(c => '<div class="case"><h4>' + esc(c.p) + '</h4><p class="src">' + esc([c.dec, c.dy].filter(Boolean).join(' · ')) + ' · ' + link(c.vol, c.u) + '</p></div>').join('') : '') + '<div class="chips">' + s.arts.map(artChip).join('') + '</div>' + (s.links.length ? '<p class="src">' + s.links.map(l => link(l[0], l[1])).join(' · ') + '</p>' : '');
+  shell('Interplay', s.t, '', b);
+}
+
+// ---------- range calculator ----------
+const qInc = (x, p) => { const h = (x.length - 1) * p, lo = Math.floor(h), hi = Math.ceil(h); return x[lo] + (h - lo) * (x[hi] - x[lo]); };
+const qRank = (x, p) => { const n = x.length, k = n * p, r = Math.round(k); if (Math.abs(k - r) < 1e-9) { if (r <= 0) return x[0]; if (r >= n) return x[n - 1]; return (x[r - 1] + x[r]) / 2; } return x[Math.min(Math.ceil(k), n) - 1]; };
+function rangeResults(x, t, opt) {
+  const R = [];
+  const lq = qInc(x, .25), md = qInc(x, .5), uq = qInc(x, .75);
+  R.push({j: 'Saudi Arabia', how: 'Interquartile range, inclusive quartiles (the method the Guidelines\' worked example matches); policy expected at the median.', lo: lq, hi: uq, md,
+    res: t == null ? '' : t < lq ? 'Below the lower quartile: expected adjustment to the median, ' + fx(md) + '.' : t > uq ? 'Above the upper quartile: may be brought to a point between the median (' + fx(md) + ') and the upper quartile (' + fx(uq) + ').' : 'Inside the range: no adjustment (Bylaws Art 12(a)).', src: 'Bylaws Arts 11-12; Guidelines (Arabic, June 2024)'});
+  const ul = qRank(x, .25), um = qRank(x, .5), uu = qRank(x, .75);
+  R.push({j: 'United States', how: '25th to 75th percentile by the rank rule in Treas. Reg. 1.482-1(e)(2)(iii)(C); adjustment to the median.', lo: ul, hi: uu, md: um,
+    res: t == null ? '' : (t < ul || t > uu) ? 'Outside the range: adjustment to the median, ' + fx(um) + '.' : 'Inside the range: no adjustment.', src: 'Treas. Reg. 1.482-1(e)'});
+  if (x.length >= 6) {
+    const il = qRank(x, .35), ih = qRank(x, .65), im = qRank(x, .5);
+    R.push({j: 'India', how: '35th to 65th percentile (six or more comparables), rank rule; median if outside.', lo: il, hi: ih, md: im,
+      res: t == null ? '' : (t < il || t > ih) ? 'Outside the range: the arm\'s length price is the median, ' + fx(im) + '.' : 'Inside the range: no adjustment.', src: 'Income-tax Rules (range rule); Income-tax Act 2025'});
+  } else {
+    const mean = x.reduce((a, b) => a + b, 0) / x.length, tol = opt.ws ? .01 : .03;
+    R.push({j: 'India', how: 'Fewer than six comparables: arithmetic mean with a ' + (tol * 100) + '% tolerance band measured on the actual figure.', lo: null, hi: null, md: mean,
+      res: t == null ? '' : Math.abs(mean - t) <= tol * Math.abs(t) ? 'Within the tolerance band: no adjustment.' : 'Outside the tolerance band: the arm\'s length price is the mean, ' + fx(mean) + '.', src: 'Income-tax Act 2025 (tolerance band)'});
+  }
+  const glo = opt.full ? x[0] : lq, ghi = opt.full ? x[x.length - 1] : uq;
+  R.push({j: 'Germany', how: opt.full ? 'Fully comparable values: the full range; median if outside.' : 'Values comparable only after adjustments: the range is narrowed (interquartile, inclusive quartiles here); median if outside.', lo: glo, hi: ghi, md,
+    res: t == null ? '' : (t < glo || t > ghi) ? 'Outside the range: adjustment to the median, ' + fx(md) + '.' : 'Inside the range: no adjustment.', src: 'Section 1(3a) AStG'});
+  R.push({j: 'OECD Guidelines', how: 'Full range ' + fx(x[0]) + ' to ' + fx(x[x.length - 1]) + ' where comparables are reliable; statistical tools such as the interquartile range where defects remain.', lo: x[0], hi: x[x.length - 1], md,
+    res: t == null ? '' : (t < x[0] || t > x[x.length - 1]) ? 'Outside the range: a point that best reflects the facts; where defects remain, a central point such as the median (' + fx(md) + ').' : (t < lq || t > uq) ? 'Inside the full range but outside the interquartile range: acceptable only if the comparables are reliable.' : 'Inside the range: acceptable.', src: 'OECD TPG 3.55-3.62'});
+  return R;
+}
+let UNIT = '';
+const fx = v => v == null || !isFinite(v) ? '' : (Math.round(v * 100) / 100).toLocaleString('en-GB', {maximumFractionDigits: 2}) + UNIT;
+function plot(x, t, lq, md, uq) {
+  const all = x.concat(t == null ? [] : [t]); let lo = Math.min(...all), hi = Math.max(...all); if (lo === hi) { lo -= 1; hi += 1; }
+  const pad = (hi - lo) * .06, W = 640, X = v => 20 + (v - lo + pad) / (hi - lo + 2 * pad) * (W - 40);
+  let s = '<svg class="plot" viewBox="0 0 ' + W + ' 96" role="img" aria-label="Comparables on a line, with the interquartile range shaded, the median marked and the tested figure in coral">';
+  s += '<rect x="' + X(lq) + '" y="24" width="' + Math.max(2, X(uq) - X(lq)) + '" height="40" rx="6" fill="var(--sel)"/>';
+  s += '<line x1="20" x2="' + (W - 20) + '" y1="44" y2="44" stroke="var(--line)" stroke-width="2"/>';
+  for (const v of x) s += '<circle cx="' + X(v) + '" cy="44" r="5" fill="var(--accent)"/>';
+  s += '<line x1="' + X(md) + '" x2="' + X(md) + '" y1="18" y2="70" stroke="var(--band)" stroke-width="3"/><text x="' + X(md) + '" y="86" text-anchor="middle" font-size="12" fill="var(--muted)">median ' + esc(fx(md)) + '</text>';
+  s += '<text x="' + X(lq) + '" y="14" text-anchor="middle" font-size="12" fill="var(--muted)">' + esc(fx(lq)) + '</text><text x="' + X(uq) + '" y="14" text-anchor="middle" font-size="12" fill="var(--muted)">' + esc(fx(uq)) + '</text>';
+  if (t != null) s += '<path d="M' + X(t) + ' 30 l7 14 l-7 14 l-7 -14 z" fill="var(--coral)"/>';
+  return s + '</svg>';
+}
+function openRange() {
+  const body = '<div class="form"><label style="grid-column:1/-1">Comparable results (one per line or separated by commas)<textarea id="rv">1%\n3%\n5%\n6%\n8%</textarea><small>The default set is the worked example in the Saudi Guidelines.</small></label><label>Your tested figure<input id="rt" value="2.5%"></label><label class="cb"><input type="checkbox" id="rf"> Germany: values are fully comparable (use the full range)</label><label class="cb"><input type="checkbox" id="rw"> India: wholesale trader (1% tolerance)</label></div><div id="rout"></div>';
+  shell('Tools', 'Range calculator', '<p class="who">Enter comparables and a tested figure (a price, a margin or a mark-up) to see where it falls under five sets of rules.</p>', body);
+  const run = () => {
+    const raw = $('#rv').value; UNIT = raw.includes('%') ? '%' : '';
+    const x = raw.split(/[\s,;]+/).map(s => parseFloat(s.replace('%', ''))).filter(v => isFinite(v)).sort((a, b) => a - b);
+    const tv = parseFloat(($('#rt').value || '').replace('%', '')), t = isFinite(tv) ? tv : null;
+    if (x.length < 2) { $('#rout').innerHTML = '<p class="empty">Enter at least two comparable results.</p>'; return; }
+    const R = rangeResults(x, t, {full: $('#rf').checked, ws: $('#rw').checked});
+    let h = plot(x, t, R[0].lo, R[0].md, R[0].hi) + '<p class="hint">' + x.length + ' comparables, from ' + esc(fx(x[0])) + ' to ' + esc(fx(x[x.length - 1])) + '. The shaded band is the Saudi interquartile range; the diamond is your figure.</p>';
+    h += '<div class="tw"><table class="tbl"><thead><tr><th>Rules</th><th>Range</th><th>Median</th><th>Your figure</th></tr></thead><tbody>';
+    for (const r of R) h += '<tr class="' + (r.j === 'Saudi Arabia' ? 'ksa' : '') + '"><th>' + esc(r.j) + '<span class="src">' + esc(r.src) + '</span></th><td>' + (r.lo == null ? 'Mean' : esc(fx(r.lo) + ' to ' + fx(r.hi))) + '<span class="src">' + esc(r.how) + '</span></td><td>' + esc(fx(r.md)) + '</td><td>' + esc(r.res) + '</td></tr>';
+    h += '</tbody></table></div><p class="hint">Quartile conventions differ: Excel\'s QUARTILE.INC and the US rank rule can give different answers on the same data, which is why both are shown. Check which convention your file and the authority use.</p>';
+    $('#rout').innerHTML = h;
+  };
+  ['#rv', '#rt', '#rf', '#rw'].forEach(s => $(s).addEventListener('input', run)); run();
+}
+
+// ---------- about ----------
+async function openSources() {
+  const C = await get('data/compare.json');
+  const b = '<h3>Saudi texts</h3>' + IDX.sources.map(s => '<div class="def"><h4>' + link(s.name, s.url) + '</h4><p class="src">' + esc([s.lang, s.date].filter(Boolean).join(' · ')) + '</p><p>' + esc(s.note) + '</p></div>').join('') +
+    '<h3>Comparison sources</h3><ul class="pts">' + Object.values(C.src).map(s => '<li>' + link(s[0], s[1]) + '</li>').join('') + '</ul>';
+  shell('About', 'Sources', '<p class="who">Every rule, cell and case in the library points back to one of these.</p>', b);
+}
+async function openCredits() {
+  const K = await get('data/credits.json');
+  const b = '<p class="lead">' + esc(K.method) + '</p><h3>Content</h3>' + K.content.map(c => '<div class="def"><h4>' + esc(c[0]) + '</h4><p>' + esc(c[1]) + '</p><p class="src">' + esc(c[2]) + '</p></div>').join('') +
+    '<h3>Open-source repositories used as cross-checks</h3>' + K.checks.map(c => '<div class="def"><h4>' + link(c[0], c[3]) + ' <span class="src">' + esc(c[1]) + '</span></h4><p>' + esc(c[2]) + '</p></div>').join('') +
+    '<p class="hint">The page loads nothing from other sites and stores nothing in your browser. The text and code of this library are by Shamoil Plumber.</p>';
+  shell('About', 'Credits and licences', '', b);
+}
+
+// ---------- search ----------
+async function openSearch(q) {
+  q = (q || '').trim(); const s = q.toLowerCase(); cur.title = 'Search';
+  if (s.length < 2) { shell('Search', 'Search', '', '<p class="empty">Type two or more letters.</p>'); return; }
+  const [B, D, I, C, K] = await Promise.all([get('data/bylaws.json'), get('data/cases.json'), get('data/issues.json'), get('data/compare.json'), get('data/kit.json')]);
+  const hit = (txt, go, label) => { const t = String(txt).toLowerCase(), i = t.indexOf(s); return i < 0 ? null : [go, label, String(txt).slice(Math.max(0, i - 70), i + 110)]; };
+  const H = [];
+  for (const a of Object.values(B)) { const h = hit([a.t, a.p, a.k.join(' '), a.w, a.ex, a.h, a.vs].join(' '), 'by/' + a.n, 'Article ' + a.n + ' · ' + a.t); if (h) H.push(h); }
+  for (const d of IDX.defs) { const h = hit(d.join(' '), 'defs', 'Definition: ' + d[0]); if (h) H.push(h); }
+  for (const c of D.foreign) { const h = hit([c.name, c.issue, c.held, c.lens, c.topics.join(' ')].join(' '), 'cases/' + c.id, 'Case: ' + c.name); if (h) H.push(h); }
+  for (const c of D.ksa) { const h = hit(c.p + ' ' + c.lens, 'ksa', 'Committee principle ' + c.dec); if (h) H.push(h); }
+  for (const x of I.issues) { const h = hit([x.t, x.q, x.ksa, x.else, x.do.join(' '), x.watch].join(' '), 'issues/' + x.id, 'Guide: ' + x.t); if (h) H.push(h); }
+  for (const x of I.inter) { const h = hit(x.t + ' ' + x.p, 'inter/' + x.id, 'Interplay: ' + x.t); if (h) H.push(h); }
+  for (const [j, cells] of Object.entries(C.cells)) for (const [d, c] of Object.entries(cells)) { const J = C.jur.find(y => y[0] === j), Dm = C.dims.find(y => y[0] === d); const h = hit(c[0], 'cmp/d/' + d, J[1] + ' · ' + Dm[1]); if (h) H.push(h); }
+  for (const r of K.numbers) { const h = hit(r.join(' '), 'numbers', 'Key number: ' + r[0]); if (h) H.push(h); }
+  const b = '<p class="hint">' + H.length + ' places mention “' + esc(q) + '”.</p><ul class="pts">' + H.slice(0, 200).map(h => '<li><button class="lnk" data-go="' + esc(h[0]) + '">' + esc(h[1]) + '</button><br><span class="src">…' + esc(h[2]) + '…</span></li>').join('') + '</ul>';
+  shell('Search', 'Search: ' + q, '', b);
+}
+
+// ---------- routing ----------
+const FN = {start: openStart, defs: openDefs, guide: openGuide, matrix: openMatrix, numbers: openNumbers, penalties: openPenalties, timeline: openTimeline, calendar: openCalendar, checker: openChecker, treaty: openTreaty, ksa: openKsa, range: openRange, sources: openSources, credits: openCredits};
+async function go(path, push) {
+  const parts = path.split('/'); const sec = parts[0]; const item = parts.slice(1).join('/');
+  if (sec === 'search') { cur.sec = 'search'; cur.item = null; main.classList.add('tool'); renderSide(); setHash(path); await openSearch(decodeURIComponent(item)); view('read'); return; }
+  const S = SEC[sec]; if (!S) return go('start');
+  const prev = cur.sec; cur.sec = sec; cur.item = item || null; cur.title = '';
+  main.classList.toggle('tool', !S.list); renderSide(); setHash(path);
+  if (S.list) {
+    if (sec === 'by') { if (!cur.item) cur.item = '1'; await renderList(sec); await openBy(cur.item); }
+    else if (sec === 'cmp') { if (!cur.item) cur.item = 'd/range'; await renderList(sec); await openCmp(cur.item); }
+    else if (sec === 'cases') { await renderList(sec); await openCase(cur.item); }
+    else if (sec === 'issues') { await renderList(sec); await openIssue(cur.item); }
+    else if (sec === 'inter') { await renderList(sec); await openInter(cur.item); }
+    view(item || matchMedia('(min-width:1101px)').matches ? 'read' : 'arts');
+  } else { await FN[sec](); view('read'); }
+}
+$('#slist').addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (b) go(b.dataset.sec); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.closest('#slist')) { e.preventDefault(); go(b.dataset.go); } });
+$('#trail').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') go('search/' + encodeURIComponent($('#q').value)); });
+function route() { const h = decodeURIComponent(location.hash.slice(1)); if (h) go(h.startsWith('search/') ? 'search/' + encodeURIComponent(h.slice(7)) : h); else { go('start'); if (matchMedia('(max-width:700px)').matches) view('list'); } }
+get('data/index.json').then(i => {
+  IDX = i;
+  $('#asat').textContent = 'As at ' + new Date(IDX.asOf + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+  renderSide(); route();
+  addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); const now = cur.sec + (cur.item ? '/' + cur.item : ''); if (h && h !== now) route(); });
+}).catch(err => { read.innerHTML = '<div class="rhead"><h2>Could not load the library</h2><p class="who">' + esc(err.message) + '. If you opened the file directly, use the offline copy, which has the data built in.</p></div>'; });
+}
+</script>
+</body>
+</html>
